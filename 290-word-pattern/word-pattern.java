@@ -1,18 +1,8 @@
 class Solution {
     public boolean wordPattern(String pattern, String s) {
-        HashMap<Character,Integer> hm = new HashMap<>();
-        for(int i=0;i<pattern.length();i++){
-            if(!hm.containsKey(pattern.charAt(i))){
-                hm.put(pattern.charAt(i),1);
-            }else{
-                hm.put(pattern.charAt(i),hm.get(pattern.charAt(i))+1);
-            }
-        }
         HashMap<Character,String> hm2=new HashMap<>();
-        int con=0;
         int j=0;
         for(int i=0;i<pattern.length();i++){
-            con=i;
             String shor = "";
             if(j >= s.length()) {
                return false;
