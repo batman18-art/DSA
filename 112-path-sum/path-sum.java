@@ -16,16 +16,16 @@
 class Solution {
     public boolean helper(TreeNode root,int targetSum,int sum){
         if(root==null) {
-            sum=0;
+            // sum=0;
             return false;
         }
         if(root.left==null && root.right==null) {
             sum+=root.val;
             if(sum==targetSum) {
-                sum=0;
+                // sum=0;
                 return true;
             }else{
-                sum=0;
+                // sum=0;
                 return false; 
             }
             
