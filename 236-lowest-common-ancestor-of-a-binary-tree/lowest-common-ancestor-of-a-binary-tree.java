@@ -1,17 +1,26 @@
 class Solution {
+    private boolean contains(TreeNode root, TreeNode node) {
+        if (root == null) return false;
+        if (root == node) return true;
+        return contains(root.left, node) || contains(root.right, node);
+    }
+
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
         if (root == null || root == p || root == q) {
             return root;
         }
 
-        TreeNode left = lowestCommonAncestor(root.left, p, q);
-        TreeNode right = lowestCommonAncestor(root.right, p, q);
+        boolean pInLeft = contains(root.left, p);
+        boolean qInLeft = contains(root.left, q);
 
-        
-        if (left != null && right != null) {
+        // If p and q are on opposite sides of root, root is the LCA
+        if (pInLeft != qInLeft) {
             return root;
         }
 
-        return (left != null) ? left : right;
+        // Both are in the same subtree
+        return pInLeft
+            ? lowestCommonAncestor(root.left, p, q)
+            : lowestCommonAncestor(root.right, p, q);
     }
 }
