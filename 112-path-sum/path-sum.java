@@ -35,6 +35,15 @@ class Solution {
       
     }
     public boolean hasPathSum(TreeNode root, int targetSum) {
-        return helper(root,targetSum,0);
+        // return helper(root,targetSum,0);
+        if(root==null) return false;
+        if(root!=null && root.left==null && root.right==null){
+            targetSum-=root.val;
+            if(targetSum==0){
+                 return true;
+            }
+            return false;
+        }
+        return hasPathSum(root.left,targetSum-=root.val) || hasPathSum(root.right,targetSum);
     }
 }
