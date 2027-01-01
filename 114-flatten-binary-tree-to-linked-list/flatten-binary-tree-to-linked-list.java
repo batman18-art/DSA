@@ -15,23 +15,19 @@
  */
 class Solution {
     public void flatten(TreeNode root) {
-        if(root==null) return;
-        TreeNode leftSub=root.left;
-        TreeNode rightSub=root.right;
-        flatten(leftSub);
-        flatten(rightSub);
-        root.right=leftSub;
-        root.left=null;
-        TreeNode temp=leftSub;
-        while(temp!=null && temp.right!=null){
-         temp=temp.right;
+       if(root==null) return;
+       TreeNode curr=root;
+       while(curr!=null){
+        if(curr.left!=null){
+            TreeNode pre=curr.left;
+            while(pre.right!=null){
+                pre=pre.right;
+            }
+            pre.right=curr.right;
+            curr.right=curr.left;
+             curr.left=null;
         }
-        if(temp!=null) {
-            temp.right=rightSub;
-        }
-        else{
-             root.right=rightSub;
-        }
-        return;
+        curr=curr.right;
+       }
     }
 }
